@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architettura di Family Affairs</title>
+<meta name="description" content="Mappa dell'architettura: accesso riservato ai membri approvati, spazio Famiglia e Personale, dati su Supabase con regole RLS e aggiornamento in tempo reale.">
+<style>
+  :root{--ink:#1f2433;--muted:#5b6475;--canvas:#f4f5f8;--dot:#cdd2dc;--line:#9aa3b5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header,.wrap,footer{max-width:1240px;margin:0 auto;padding:0 20px}
+  header{padding-top:40px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe3ec;border-radius:8px;padding:5px 12px;font-size:.82rem;color:var(--muted)}
+  .chip i{width:8px;height:8px;border-radius:50%;background:#2e9e5b;display:inline-block}
+  h1{font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.15;margin:14px 0 8px}
+  .lead{color:var(--muted);max-width:64ch;margin:0 0 22px}
+  .canvas{background-color:var(--canvas);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:20px 20px;border:1px solid #dfe3ec;border-radius:14px;overflow-x:auto}
+  .canvas svg{display:block;width:100%;min-width:1040px;height:auto}
+  .edge{fill:none;stroke:var(--line);stroke-width:2}
+  .edge.loop{stroke-dasharray:3 6;stroke-linecap:round}
+  .flow{fill:none;stroke:#ff6d5a;stroke-width:2;stroke-linecap:round;opacity:0}
+  @media (prefers-reduced-motion:no-preference){.flow{opacity:.85;stroke-dasharray:2 22;animation:run 1.6s linear infinite}}
+  @keyframes run{to{stroke-dashoffset:-24}}
+  .elabel{font-size:11.5px;fill:var(--muted);paint-order:stroke;stroke:var(--canvas);stroke-width:7px;stroke-linejoin:round}
+  .box{fill:#fff;stroke:#d5dae5;stroke-width:2;transition:stroke .15s,filter .15s}
+  .node:hover .box{stroke:var(--c);filter:drop-shadow(0 6px 10px rgba(31,36,51,.14))}
+  .nt{font-size:15px;font-weight:700;fill:var(--ink)}
+  .ns{font-size:12px;fill:var(--muted)}
+  .sticky{margin:22px 0 8px;max-width:560px;background:#fff3b0;border:1px solid #ecd668;border-radius:8px;padding:14px 18px;color:#5a4d12;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+  .sticky strong{color:#3d3308}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  footer{padding-bottom:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <span class="chip"><i></i> Architettura · Family Affairs</span>
+  <h1>Chi entra, cosa vede, dove finiscono i dati</h1>
+  <p class="lead">Solo gli utenti approvati dall'amministratore accedono all'app. Ognuno vede lo spazio condiviso della famiglia e il proprio spazio personale, e ogni regola è fatta rispettare dal database.</p>
+</header>
+<main class="wrap">
+  <div class="canvas">
+  <svg viewBox="0 0 1380 540" role="img" aria-labelledby="t d">
+    <title id="t">Architettura di Family Affairs</title>
+    <desc id="d">L'utente apre la PWA e accede con email e password. Un controllo verifica che sia nella tabella dei membri, creata dall'admin: se non lo è, l'accesso è negato. Poi sceglie lo spazio Famiglia, condiviso, o Personale, privato. I dati sono salvati su Supabase con regole RLS e ogni modifica aggiorna in tempo reale gli altri telefoni.</desc>
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#9aa3b5"/></marker></defs>
+<path class="edge " d="M150 215 L242 215" marker-end="url(#arr)"/><path class="flow" d="M150 215 L242 215"/>
+<text class="elabel" x="195" y="205" text-anchor="middle">accede</text>
+<path class="edge " d="M340 215 L432 215" marker-end="url(#arr)"/><path class="flow" d="M340 215 L432 215"/>
+<text class="elabel" x="385" y="205" text-anchor="middle">verifica</text>
+<path class="edge " d="M530 201 C575 201 575 215 621 215" marker-end="url(#arr)"/><path class="flow" d="M530 201 C575 201 575 215 621 215"/>
+<text class="elabel" x="551" y="193" text-anchor="middle">sì</text>
+<path class="edge " d="M530 229 C575 229 575 415 621 415" marker-end="url(#arr)"/><path class="flow" d="M530 229 C575 229 575 415 621 415"/>
+<text class="elabel" x="551" y="255" text-anchor="middle">no</text>
+<text class="elabel" x="572" y="345" text-anchor="start">rifiutato</text>
+<path class="edge loop" d="M480 112 L480 166" marker-end="url(#arr)"/><path class="flow" d="M480 112 L480 166"/>
+<text class="elabel" x="494" y="150" text-anchor="start">approva</text>
+<path class="edge " d="M721 215 C770 215 760 115 811 115" marker-end="url(#arr)"/><path class="flow" d="M721 215 C770 215 760 115 811 115"/>
+<path class="edge " d="M721 215 C770 215 760 315 811 315" marker-end="url(#arr)"/><path class="flow" d="M721 215 C770 215 760 315 811 315"/>
+<text class="elabel" x="768" y="153" text-anchor="middle">condiviso</text>
+<text class="elabel" x="768" y="297" text-anchor="middle">privato</text>
+<path class="edge " d="M911 115 C960 115 960 215 1001 215" marker-end="url(#arr)"/><path class="flow" d="M911 115 C960 115 960 215 1001 215"/>
+<path class="edge " d="M911 315 C960 315 960 215 1001 215" marker-end="url(#arr)"/><path class="flow" d="M911 315 C960 315 960 215 1001 215"/>
+<path class="edge " d="M1100 215 L1202 215" marker-end="url(#arr)"/><path class="flow" d="M1100 215 L1202 215"/>
+<text class="elabel" x="1150" y="205" text-anchor="middle">ogni modifica</text>
+<g class="node" style="--c:#ff6d5a"><path class="box" d="M100 169 H130 a16 16 0 0 1 16 16 V245 a16 16 0 0 1 -16 16 H100 a46 46 0 0 1 0 -92 Z"/><g transform="translate(76 191)" fill="none" stroke="#ff6d5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13"/></g><circle cx="146" cy="215" r="5" fill="#8a94a6"/><text class="nt" x="100" y="289" text-anchor="middle">Utente</text><text class="ns" x="100" y="308" text-anchor="middle">PWA su Netlify</text></g>
+<g class="node" style="--c:#7c5cff"><rect class="box" x="244" y="169" width="92" height="92" rx="16"/><g transform="translate(266 191)" fill="none" stroke="#7c5cff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="21" width="26" height="19" rx="3"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/></g><circle cx="336" cy="215" r="5" fill="#8a94a6"/><circle cx="244" cy="215" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="290" y="289" text-anchor="middle">Accesso</text><text class="ns" x="290" y="308" text-anchor="middle">email e password</text></g>
+<g class="node" style="--c:#f5a524"><rect class="box" x="434" y="169" width="92" height="92" rx="16"/><g transform="translate(456 191)" fill="none" stroke="#f5a524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 8 12v11c0 9 7 15 16 19 9-4 16-10 16-19V12z"/><path d="m17 24 5 5 9-10"/></g><circle cx="526" cy="201" r="5" fill="#8a94a6"/><circle cx="526" cy="229" r="5" fill="#8a94a6"/><circle cx="434" cy="215" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="480" y="289" text-anchor="middle">Utente approvato?</text><text class="ns" x="480" y="308" text-anchor="middle">tabella membri</text></g>
+<g class="node" style="--c:#e5484d"><rect class="box" x="624" y="369" width="92" height="92" rx="16"/><g transform="translate(646 391)" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="m17 17 14 14M31 17 17 31"/></g><circle cx="716" cy="415" r="5" fill="#8a94a6"/><circle cx="624" cy="415" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="670" y="489" text-anchor="middle">Accesso negato</text><text class="ns" x="670" y="508" text-anchor="middle">uscita automatica</text></g>
+<g class="node" style="--c:#1f5fbf"><rect class="box" x="624" y="169" width="92" height="92" rx="16"/><g transform="translate(646 191)" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="24" r="3"/><circle cx="39" cy="12" r="3"/><circle cx="39" cy="36" r="3"/><path d="M12 24h8l9-12h7M20 24l9 12h7"/></g><circle cx="716" cy="215" r="5" fill="#8a94a6"/><circle cx="624" cy="215" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="670" y="289" text-anchor="middle">Scelta spazio</text><text class="ns" x="670" y="308" text-anchor="middle">Famiglia o Personale</text></g>
+<g class="node" style="--c:#2e9e5b"><rect class="box" x="814" y="69" width="92" height="92" rx="16"/><g transform="translate(836 91)" fill="none" stroke="#2e9e5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 38c0-7 5-11 12-11s12 4 12 11M31 28c6 0 12 3 12 10"/></g><circle cx="906" cy="115" r="5" fill="#8a94a6"/><circle cx="814" cy="115" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="860" y="189" text-anchor="middle">Spazio Famiglia</text><text class="ns" x="860" y="208" text-anchor="middle">condiviso, tutti i membri</text></g>
+<g class="node" style="--c:#7c5cff"><rect class="box" x="814" y="269" width="92" height="92" rx="16"/><g transform="translate(836 291)" fill="none" stroke="#7c5cff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="15" r="7"/><path d="M7 40c0-8 6-12 14-12"/><rect x="28" y="30" width="14" height="11" rx="2"/><path d="M31 30v-3a4 4 0 0 1 8 0v3"/></g><circle cx="906" cy="315" r="5" fill="#8a94a6"/><circle cx="814" cy="315" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="860" y="389" text-anchor="middle">Spazio Personale</text><text class="ns" x="860" y="408" text-anchor="middle">solo il proprietario</text></g>
+<g class="node" style="--c:#2e9e5b"><rect class="box" x="1004" y="169" width="92" height="92" rx="16"/><g transform="translate(1026 191)" fill="none" stroke="#2e9e5b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12v12c0 2.8 6.3 5 14 5s14-2.2 14-5V12M10 24v12c0 2.8 6.3 5 14 5s14-2.2 14-5V24"/></g><circle cx="1096" cy="215" r="5" fill="#8a94a6"/><circle cx="1004" cy="215" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="1050" y="289" text-anchor="middle">Supabase</text><text class="ns" x="1050" y="308" text-anchor="middle">Postgres + regole RLS</text></g>
+<g class="node" style="--c:#0f8b8d"><rect class="box" x="1204" y="169" width="92" height="92" rx="16"/><g transform="translate(1226 191)" fill="none" stroke="#0f8b8d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6 12 26h10l-2 16 16-22H26z"/></g><circle cx="1296" cy="215" r="5" fill="#8a94a6"/><circle cx="1204" cy="215" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="1250" y="289" text-anchor="middle">Tempo reale</text><text class="ns" x="1250" y="308" text-anchor="middle">aggiorna gli altri telefoni</text></g>
+<g class="node" style="--c:#6b7280"><rect class="box" x="434" y="16" width="92" height="92" rx="16"/><g transform="translate(456 38)" fill="none" stroke="#6b7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="24" r="8"/><path d="M25 24h18M36 24v7M42 24v5"/></g><circle cx="526" cy="62" r="5" fill="#8a94a6"/><circle cx="434" cy="62" r="5" fill="#fff" stroke="#8a94a6" stroke-width="2"/><text class="nt" x="540" y="60" text-anchor="start">Admin</text><text class="ns" x="540" y="79" text-anchor="start">crea e abilita gli utenti</text></g>
+  </svg>
+  </div>
+  <ol class="sr">
+    <li>L'utente apre la PWA ospitata su Netlify.</li><li>Accede con email e password; le registrazioni sono chiuse.</li><li>Un controllo verifica che sia nella tabella membri, popolata dall'admin; altrimenti l'accesso è negato.</li><li>Sceglie lo spazio Famiglia, condiviso, o Personale, visibile solo al proprietario.</li><li>I dati sono salvati su Supabase (Postgres) con regole RLS.</li><li>Ogni modifica aggiorna in tempo reale gli altri telefoni.</li>
+  </ol>
+  <div class="sticky"><strong>Le regole stanno nel database, non nell'app.</strong> RLS su ogni tabella, importi in centesimi, saldo mai negativo controllato dal database e nessuna chiave segreta nel client: solo URL del progetto e chiave pubblica.</div>
+</main>
+<footer>Schema illustrativo dell'architettura. Nomi e dati dell'app sono di esempio.</footer>
+</body>
+</html>

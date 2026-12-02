@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Family Affairs: la cassa comune di famiglia, con le sue casse, lo spazio personale e un registro semplice da consultare.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#00507d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Family Affairs">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Home · Family Affairs</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="vendor/supabase-2.117.2.js" defer></script>
+    <script src="model.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body class="is-loading">
+    <a class="skip-link" href="#main">
+      Vai al contenuto
+    </a>
+    <header class="app-header">
+      <div class="header-inner">
+        <img src="icons/icon-192.png" alt="" width="44" height="44">
+        <div class="brand">
+          <strong>
+            Family Affairs
+          </strong>
+          <span id="screen-label">
+            Home
+          </span>
+        </div>
+        <span id="space-label" class="space-label" hidden>
+        </span>
+      </div>
+    </header>
+    <main id="main" class="app-main" tabindex="-1">
+      <noscript>
+        <p class="notice">
+          Attiva JavaScript per usare Family Affairs.
+        </p>
+      </noscript>
+      <p id="sync-status" class="notice" role="status" hidden>
+      </p>
+      <section data-screen="home" hidden aria-labelledby="home-title">
+        <h1 id="home-title" class="sr-only">
+          I saldi delle tue casse
+        </h1>
+        <div class="space-switch" role="group" aria-label="Spazio da vedere" data-space-switch hidden>
+        </div>
+        <p class="space-busy" role="status" data-space-busy hidden>
+          Salvataggio in corso…
+        </p>
+        <div class="balance-stack" id="balance-cards">
+        </div>
+        <a class="button button-primary home-action" href="#spesa" data-needs-wallets>
+          <span aria-hidden="true">
+            ＋
+          </span>
+          Aggiungi spesa
+        </a>
+      </section>
+      <section data-screen="login" hidden aria-labelledby="login-title">
+        <div class="intro">
+          <img class="login-logo" src="icons/icon-192.png" alt="" width="80" height="80">
+          <h1 id="login-title">
+            Accedi a Family Affairs
+          </h1>
+          <p>
+            Gestisci le spese della famiglia insieme ai tuoi cari, con semplicità e trasparenza.
+          </p>
+        </div>
+        <form id="login-form" class="card form-stack">
+          <div class="field">
+            <label for="email">
+              Indirizzo email
+            </label>
+            <input id="email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="password">
+              Password
+            </label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="current-password" required>
+              <button type="button" id="toggle-password" aria-controls="password" aria-pressed="false">
+                Mostra
+              </button>
+            </div>
+          </div>
+          <p id="login-error" class="form-error" role="alert" hidden>
+          </p>
+          <button class="button button-primary" type="submit" id="login-submit">
+            Entra
+          </button>
+        </form>
+        <p class="hint">
+          Basta entrare una volta: questo telefono ricorderà l’accesso.
+        </p>
+      </section>
+      <section data-screen="spesa" hidden aria-labelledby="expense-title">
+        <div class="page-heading">
+          <h1 id="expense-title">
+            Nuova spesa
+          </h1>
+          <a class="button button-small" href="#home">
+            Chiudi
+          </a>
+        </div>
+        <form id="expense-form" class="form-stack">
+          <div class="card field">
+            <label for="expense-amount">
+              1. Quanto hai speso?
+            </label>
+            <div class="amount-field">
+              <input id="expense-amount" name="amount" type="text" inputmode="decimal" maxlength="12" placeholder="0,00" required aria-describedby="amount-hint">
+              <span aria-hidden="true">
+                €
+              </span>
+            </div>
+            <p id="amount-hint" class="hint">
+              Importo in euro, per esempio 25,00.
+            </p>
+          </div>
+          <fieldset class="card">
+            <legend>
+              2. Per cosa?
+            </legend>
+            <div class="choice-grid" id="expense-categories">
+            </div>
+            <a class="button button-soft" href="#categoria">
+              ＋ Aggiungi categoria
+            </a>
+          </fieldset>
+          <fieldset class="card">
+            <legend>
+              3. Da quale cassa?
+            </legend>
+            <div class="choice-grid" id="expense-wallets">
+            </div>
+          </fieldset>
+          <div class="card field">
+            <label for="expense-date">
+              4. Quando?
+            </label>
+            <input id="expense-date" name="date" type="date" required>
+          </div>
+          <div class="card field">
+            <label for="expense-note">
+              Nota
+              <span class="normal">
+                (facoltativa)
+              </span>
+            </label>
+            <textarea id="expense-note" name="note" rows="2" maxlength="200" placeholder="Per esempio: spesa al supermercato"></textarea>
+          </div>
+          <p class="form-error" id="expense-error" role="alert" hidden>
+          </p>
+          <button class="button button-primary" type="submit" id="expense-save">
+            ✓ Salva spesa
+          </button>
+          <a class="button button-text" href="#home">
+            Annulla ed esci
+          </a>
+        </form>
+      </section>
+      <section data-screen="categoria" hidden aria-labelledby="category-title">
+        <a class="button button-back" href="#spesa">
+          ← Torna alla spesa
+        </a>
+        <h1 id="category-title">
+          Nuova categoria
+        </h1>
+        <p>
+          Crea una voce per le spese di casa.
+        </p>
+        <form id="category-form" class="form-stack">
+          <div class="card field">
+            <label for="category-name">
+              Come si chiama la nuova categoria?
+            </label>
+            <input id="category-name" name="category" type="text" placeholder="Per esempio: Farmacia" maxlength="40" required>
+          </div>
+          <p id="category-error" class="form-error" role="alert" hidden>
+          </p>
+          <button class="button button-primary" type="submit">
+            ＋ Aggiungi categoria
+          </button>
+          <a class="button button-soft" href="#spesa">
+            Annulla
+          </a>
+        </form>
+      </section>
+      <section data-screen="conferma" hidden aria-labelledby="success-title">
+        <div class="intro">
+          <div class="result-icon success" aria-hidden="true">
+            ✓
+          </div>
+          <h1 id="success-title">
+            Spesa salvata!
+          </h1>
+          <p id="success-message">
+          </p>
+        </div>
+        <div class="card result-card">
+          <span class="badge success">
+            Salvato
+          </span>
+          <p class="balance" id="success-amount">
+            25,00 €
+          </p>
+          <p class="primary" id="success-wallet">
+          </p>
+        </div>
+        <dl class="card summary" id="success-summary">
+        </dl>
+        <a class="button button-primary" href="#home">
+          Torna alla Home
+        </a>
+        <a class="button button-secondary" href="#spesa">
+          ＋ Aggiungi un'altra spesa
+        </a>
+      </section>
+      <section data-screen="errore" hidden aria-labelledby="balance-error-title">
+        <div class="intro">
+          <div class="result-icon danger" aria-hidden="true">
+            !
+          </div>
+          <h1 id="balance-error-title">
+            Il saldo non basta
+          </h1>
+        </div>
+        <div class="card error-card">
+          <p id="balance-error-message" role="alert">
+          </p>
+          <p>
+            Nessun movimento è stato salvato.
+          </p>
+        </div>
+        <button class="button button-primary" id="balance-error-back" type="button">
+          Ho capito
+        </button>
+      </section>
+      <section data-screen="tracker" hidden aria-labelledby="tracker-title">
+        <h1 id="tracker-title" class="sr-only">
+          Tracker delle spese
+        </h1>
+        <div class="space-switch" role="group" aria-label="Spazio da vedere" data-space-switch hidden>
+        </div>
+        <p class="space-busy" role="status" data-space-busy hidden>
+          Salvataggio in corso…
+        </p>
+        <div class="tracker-actions">
+          <a class="button button-green" href="#versamento" data-needs-wallets>
+            ↓ Versamento
+          </a>
+          <a class="button button-primary" href="#trasferimento" data-needs-wallets>
+            ⇄ Trasferimento
+          </a>
+        </div>
+        <div class="segmented" role="group" aria-label="Periodo del riepilogo">
+          <button type="button" data-period="month" aria-pressed="true">
+            Mese
+          </button>
+          <button type="button" data-period="year" aria-pressed="false">
+            Anno
+          </button>
+          <button type="button" data-period="all" aria-pressed="false">
+            Storico
+          </button>
+        </div>
+        <div class="filters" id="wallet-filters" role="group" aria-label="Filtra per cassa">
+        </div>
+        <div class="card tracker-summary">
+          <div id="period-controls">
+            <div class="period-heading">
+              <h2 id="period-label">
+              </h2>
+            </div>
+            <div class="period-buttons">
+              <button type="button" id="period-prev">
+                ← Precedente
+              </button>
+              <button type="button" id="period-next">
+                Successivo →
+              </button>
+            </div>
+          </div>
+          <div class="total-block">
+            <p id="total-label">
+              Totale uscite del mese
+            </p>
+            <p class="balance" id="expense-total">
+              485,00 €
+            </p>
+          </div>
+          <h2 id="breakdown-title">
+            Ripartizione spese
+          </h2>
+          <div id="breakdown" class="breakdown">
+          </div>
+        </div>
+        <h2>
+          Ultimi movimenti
+        </h2>
+        <p class="hint">
+          Tocca un movimento per vederlo o modificarlo.
+        </p>
+        <div class="movement-list" id="movements">
+        </div>
+        <button class="button button-secondary" type="button" id="download-csv">
+          ↓ Scarica backup (CSV)
+        </button>
+        <p class="hint">
+          Il backup include tutti i movimenti, anche quelli annullati.
+        </p>
+        <button class="button button-text" type="button" id="sign-out">
+          Esci da questo telefono
+        </button>
+        <p class="hint app-version" id="app-version">
+          Versione family-affairs-2026-10-19-spazi-3
+        </p>
+      </section>
+      <section data-screen="versamento" hidden aria-labelledby="deposit-title">
+        <a class="button button-back" href="#tracker">
+          ← Torna al Tracker
+        </a>
+        <h1 id="deposit-title">
+          Nuovo versamento
+        </h1>
+        <form id="deposit-form" class="form-stack">
+          <div class="card field">
+            <label for="deposit-amount">
+              1. Quanto versi?
+            </label>
+            <div class="amount-field">
+              <input id="deposit-amount" name="amount" type="text" inputmode="decimal" maxlength="12" placeholder="0,00" required>
+              <span aria-hidden="true">
+                €
+              </span>
+            </div>
+            <div class="quick-amounts" role="group" aria-label="Importi rapidi">
+              <button type="button" data-amount="50">
+                50 €
+              </button>
+              <button type="button" data-amount="100">
+                100 €
+              </button>
+              <button type="button" data-amount="200">
+                200 €
+              </button>
+            </div>
+          </div>
+          <fieldset class="card">
+            <legend>
+              2. In quale cassa?
+            </legend>
+            <div id="deposit-wallets" class="choice-grid">
+            </div>
+          </fieldset>
+          <div class="card field">
+            <label for="deposit-date">
+              3. Quando?
+            </label>
+            <input id="deposit-date" name="date" type="date" required>
+          </div>
+          <p id="deposit-error" class="form-error" role="alert" hidden>
+          </p>
+          <button class="button button-primary" type="submit" id="deposit-save">
+            ✓ Salva versamento
+          </button>
+          <a class="button button-text" href="#tracker">
+            Annulla
+          </a>
+        </form>
+      </section>
+      <section data-screen="trasferimento" hidden aria-labelledby="transfer-title">
+        <a class="button button-back" href="#tracker">
+          ← Torna al Tracker
+        </a>
+        <h1 id="transfer-title">
+          Trasferimento
+        </h1>
+        <form id="transfer-form" class="form-stack">
+          <div class="card field">
+            <label for="transfer-amount">
+              Quanto vuoi spostare?
+            </label>
+            <div class="amount-field">
+              <input id="transfer-amount" name="amount" type="text" inputmode="decimal" maxlength="12" placeholder="0,00" required>
+              <span aria-hidden="true">
+                €
+              </span>
+            </div>
+            <div class="quick-amounts" role="group" aria-label="Importi rapidi">
+              <button type="button" data-amount="50">
+                50 €
+              </button>
+              <button type="button" data-amount="100">
+                100 €
+              </button>
+              <button type="button" data-amount="200">
+                200 €
+              </button>
+            </div>
+          </div>
+          <div class="card transfer-direction">
+            <h2>
+              Da quale cassa a quale cassa?
+            </h2>
+            <div class="wallet-preview">
+              <span>
+                Da
+              </span>
+              <strong id="transfer-source">
+              </strong>
+              <span id="transfer-source-balance">
+              </span>
+            </div>
+            <button class="button button-soft" type="button" id="swap-wallets">
+              ⇅ Inverti casse
+            </button>
+            <div class="wallet-preview">
+              <span>
+                A
+              </span>
+              <strong id="transfer-destination">
+              </strong>
+              <span id="transfer-destination-balance">
+              </span>
+            </div>
+          </div>
+          <div class="card field">
+            <label for="transfer-date">
+              Data operazione
+            </label>
+            <input id="transfer-date" type="date" name="date" required>
+          </div>
+          <p class="hint">
+            Un trasferimento sposta i soldi tra le casse e non conta come spesa.
+          </p>
+          <p id="transfer-error" class="form-error" role="alert" hidden>
+          </p>
+          <button class="button button-primary" type="submit" id="transfer-save">
+            ⇄ Sposta soldi
+          </button>
+          <a class="button button-text" href="#tracker">
+            Annulla operazione
+          </a>
+        </form>
+      </section>
+      <section data-screen="dettaglio" hidden aria-labelledby="detail-title">
+        <a class="button button-back" href="#tracker">
+          ← Torna al Tracker
+        </a>
+        <h1 id="detail-title">
+          Dettaglio movimento
+        </h1>
+        <div class="card result-card">
+          <span class="badge" id="detail-category">
+          </span>
+          <p class="balance" id="detail-amount">
+          </p>
+          <dl class="summary" id="detail-summary">
+          </dl>
+        </div>
+        <button class="button button-secondary" type="button" id="edit-movement">
+          Modifica movimento
+        </button>
+        <button class="button button-danger" type="button" id="cancel-movement">
+          Annulla questo movimento
+        </button>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navigazione principale">
+      <div>
+        <a href="#home" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v11h-6v-8H9v8H3Z"/>
+          </svg>
+          Home
+        </a>
+        <a href="#tracker" data-nav="tracker">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3v18h18M6 16l4-6 4 3 6-8"/>
+          </svg>
+          Tracker
+        </a>
+      </div>
+    </nav>
+    <p id="live-status" class="sr-only" role="status" aria-live="polite">
+    </p>
+    <dialog id="confirmation-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+      <h2 id="dialog-title">
+        Confermi?
+      </h2>
+      <p id="dialog-message">
+      </p>
+      <form method="dialog" class="form-stack">
+        <button class="button button-secondary" value="cancel" autofocus>
+          No, torna indietro
+        </button>
+        <button id="dialog-confirm" class="button button-primary" value="confirm">
+          Sì, confermo
+        </button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+# Family Affairs — configurazione Netlify.
+# Si pubblica solo la cartella public/: script SQL, test e sorgenti delle
+# icone restano fuori dal sito. Gli header stanno in public/_headers, così
+# valgono anche per i deploy manuali dal pannello (drop-zone).
+[build]
+  publish = "public"
